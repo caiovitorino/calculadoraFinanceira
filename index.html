@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinCalc — Calculadora Financeira</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                $
+            </div>
+
+            <div>
+                <h1>Fin<span>Calc</span></h1>
+                <p>Calculadora Financeira</p>
+            </div>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Simulador online
+            </div>
+
+            <button
+                id="themeToggle"
+                class="theme-button"
+                aria-label="Alternar tema"
+            >
+                ☀️
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTEÚDO PRINCIPAL
+    ========================== -->
+
+    <main class="container">
+
+        <!-- INTRODUÇÃO -->
+
+        <section class="hero">
+
+            <div>
+
+                <span class="eyebrow">
+                    PLANEJE SEU FUTURO
+                </span>
+
+                <h2>
+                    Faça seu dinheiro
+                    <strong>crescer.</strong>
+                </h2>
+
+                <p>
+                    Simule seus investimentos com juros compostos
+                    e descubra quanto seu dinheiro pode valer no futuro.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ÁREA PRINCIPAL
+        ========================== -->
+
+        <section class="calculator-layout">
+
+
+            <!-- =========================
+                 FORMULÁRIO
+            ========================== -->
+
+            <div class="panel calculator-panel">
+
+                <div class="panel-title">
+
+                    <div>
+
+                        <span class="section-label">
+                            SIMULAÇÃO
+                        </span>
+
+                        <h3>
+                            Dados do investimento
+                        </h3>
+
+                    </div>
+
+                    <div class="calculator-icon">
+                        %
+                    </div>
+
+                </div>
+
+
+                <!-- INVESTIMENTO INICIAL -->
+
+                <div class="input-group">
+
+                    <label for="initialAmount">
+                        Investimento inicial
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span>
+                            R$
+                        </span>
+
+                        <input
+                            type="number"
+                            id="initialAmount"
+                            value="1000"
+                            min="0"
+                            step="100"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- APORTE MENSAL -->
+
+                <div class="input-group">
+
+                    <label for="monthlyContribution">
+                        Aporte mensal
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span>
+                            R$
+                        </span>
+
+                        <input
+                            type="number"
+                            id="monthlyContribution"
+                            value="500"
+                            min="0"
+                            step="50"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- TAXA -->
+
+                <div class="input-group">
+
+                    <label for="interestRate">
+                        Taxa de juros
+                    </label>
+
+                    <div class="rate-row">
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="number"
+                                id="interestRate"
+                                value="1"
+                                min="0"
+                                step="0.01"
+                            >
+
+                            <span>
+                                %
+                            </span>
+
+                        </div>
+
+
+                        <select id="ratePeriod">
+
+                            <option value="monthly">
+                                ao mês
+                            </option>
+
+                            <option value="yearly">
+                                ao ano
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERÍODO -->
+
+                <div class="input-group">
+
+                    <label for="period">
+                        Período do investimento
+                    </label>
+
+                    <div class="rate-row">
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="number"
+                                id="period"
+                                value="10"
+                                min="1"
+                                step="1"
+                            >
+
+                        </div>
+
+
+                        <select id="periodType">
+
+                            <option value="years">
+                                anos
+                            </option>
+
+                            <option value="months">
+                                meses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    id="calculateButton"
+                    class="calculate-button"
+                >
+
+                    <span>
+                        Calcular investimento
+                    </span>
+
+                    <strong>
+                        →
+                    </strong>
+
+                </button>
+
+
+                <p class="calculator-note">
+
+                    * Os valores são uma simulação e não representam
+                    garantia de rentabilidade.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================
+                 RESULTADOS
+            ========================== -->
+
+            <div class="results-column">
+
+
+                <div class="result-main panel">
+
+                    <div class="result-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                RESULTADO PROJETADO
+                            </span>
+
+                            <h3>
+                                Montante final
+                            </h3>
+
+                        </div>
+
+                        <div class="result-badge">
+                            JUROS COMPOSTOS
+                        </div>
+
+                    </div>
+
+
+                    <div class="final-value" id="finalValue">
+                        R$ 0,00
+                    </div>
+
+
+                    <div class="growth">
+
+                        <span class="growth-icon">
+                            ↗
+                        </span>
+
+                        <span>
+                            Seu patrimônio projetado
+                        </span>
+
+                    </div>
+
+
+                    <div class="mini-stats">
+
+                        <div>
+
+                            <span>
+                                Total investido
+                            </span>
+
+                            <strong id="totalInvested">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Total em juros
+                            </span>
+
+                            <strong
+                                id="totalInterest"
+                                class="green"
+                            >
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESUMO -->
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon blue">
+                            $
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Investimento inicial
+                            </span>
+
+                            <strong id="summaryInitial">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon purple">
+                            +
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Aportes
+                            </span>
+
+                            <strong id="summaryContributions">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon green">
+                            %
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Rentabilidade
+                            </span>
+
+                            <strong id="summaryReturn">
+                                0%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon orange">
+                            ⏱
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Período
+                            </span>
+
+                            <strong id="summaryPeriod">
+                                0 meses
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             GRÁFICO
+        ========================== -->
+
+        <section class="panel chart-panel">
+
+            <div class="panel-title">
+
+                <div>
+
+                    <span class="section-label">
+                        EVOLUÇÃO
+                    </span>
+
+                    <h3>
+                        Crescimento do patrimônio
+                    </h3>
+
+                </div>
+
+
+                <div class="chart-legend">
+
+                    <div>
+                        <span class="legend-dot invested"></span>
+                        Investido
+                    </div>
+
+                    <div>
+                        <span class="legend-dot total"></span>
+                        Patrimônio
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas id="investmentChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             TABELA
+        ========================== -->
+
+        <section class="panel table-panel">
+
+            <div class="panel-title">
+
+                <div>
+
+                    <span class="section-label">
+                        PROJEÇÃO
+                    </span>
+
+                    <h3>
+                        Evolução do investimento
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Período</th>
+
+                            <th>Investido</th>
+
+                            <th>Juros acumulados</th>
+
+                            <th>Patrimônio</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="projectionTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RODAPÉ
+        ========================== -->
+
+        <footer>
+
+            <p>
+                FinCalc © 2026 — Simulador de juros compostos
+            </p>
+
+            <span>
+                Ferramenta educacional
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
